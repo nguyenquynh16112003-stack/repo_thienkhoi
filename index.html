@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống HR Thiên Khôi | Chuyên nghiệp & Đẳng cấp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ph-fill ph-buildings"></i>
+                    <h2>Thiên Khôi HR</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <p class="nav-title">Menu Chính</p>
+                <ul>
+                    <li class="active" data-view="dashboard">
+                        <i class="ph ph-squares-four"></i>
+                        <span>Tổng Quan</span>
+                    </li>
+                    <li data-view="employees">
+                        <i class="ph ph-users"></i>
+                        <span>Quản Lý Nhân Sự</span>
+                    </li>
+                    <li data-view="timekeeping">
+                        <i class="ph ph-calendar-check"></i>
+                        <span>Chấm Công</span>
+                    </li>
+                    <li data-view="payroll">
+                        <i class="ph ph-wallet"></i>
+                        <span>Lương Thưởng</span>
+                    </li>
+                </ul>
+
+                <p class="nav-title">Hệ Thống</p>
+                <ul>
+                    <li data-view="department">
+                        <i class="ph ph-tree-structure"></i>
+                        <span>Cơ Cấu Tổ Chức</span>
+                    </li>
+                    <li data-view="recruitment">
+                        <i class="ph ph-user-plus"></i>
+                        <span>Tuyển Dụng</span>
+                    </li>
+                    <li class="setting-nav">
+                        <i class="ph ph-gear"></i>
+                        <span>Cài Đặt</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <img src="https://ui-avatars.com/api/?name=Admin+Thiên+Khôi&background=ED1C24&color=fff&rounded=true" alt="Admin Avatar" class="avatar">
+                    <div class="user-info">
+                        <h4>Nguyễn Văn A</h4>
+                        <p>Giám đốc Nhân sự</p>
+                    </div>
+                </div>
+                <button class="logout-btn">
+                    <i class="ph ph-sign-out"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="search-bar">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Tìm kiếm nhân viên, phòng ban...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn theme-toggle" title="Đổi giao diện">
+                        <i class="ph ph-moon"></i>
+                    </button>
+                    <button class="icon-btn notice-btn">
+                        <i class="ph ph-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="view-container">
+                
+                <!-- Dashboard View -->
+                <section id="view-dashboard" class="view section-active">
+                    <div class="page-header">
+                        <div>
+                            <h1>Tổng Quan HR</h1>
+                            <p>Phân tích dữ liệu nhân sự hôm nay, ngày <span id="current-date"></span></p>
+                        </div>
+                        <button class="primary-btn">
+                            <i class="ph ph-download-simple"></i>
+                            Xuất Báo Cáo
+                        </button>
+                    </div>
+
+                    <!-- Metric Cards -->
+                    <div class="metric-cards">
+                        <div class="card metric">
+                            <div class="metric-icon" style="background: rgba(237, 28, 36, 0.1); color: var(--primary-color);">
+                                <i class="ph-fill ph-users"></i>
+                            </div>
+                            <div class="metric-info">
+                                <p>Tổng Nhân Sự</p>
+                                <h3>3,425</h3>
+                                <span class="trend up"><i class="ph ph-trend-up"></i> +4.5% tháng này</span>
+                            </div>
+                        </div>
+                        <div class="card metric">
+                            <div class="metric-icon" style="background: rgba(16, 185, 129, 0.1); color: #10B981;">
+                                <i class="ph-fill ph-user-focus"></i>
+                            </div>
+                            <div class="metric-info">
+                                <p>Môi giới Ký mới</p>
+                                <h3>128</h3>
+                                <span class="trend up"><i class="ph ph-trend-up"></i> +12% tháng này</span>
+                            </div>
+                        </div>
+                        <div class="card metric">
+                            <div class="metric-icon" style="background: rgba(245, 158, 11, 0.1); color: #F59E0B;">
+                                <i class="ph-fill ph-clock-countdown"></i>
+                            </div>
+                            <div class="metric-info">
+                                <p>Sắp hết Hợp Đồng</p>
+                                <h3>45</h3>
+                                <span class="trend neutral">Cần xem xét gia hạn</span>
+                            </div>
+                        </div>
+                        <div class="card metric">
+                            <div class="metric-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
+                                <i class="ph-fill ph-buildings"></i>
+                            </div>
+                            <div class="metric-info">
+                                <p>Tổng Phòng KD</p>
+                                <h3>86</h3>
+                                <span class="trend up"><i class="ph ph-trend-up"></i> +2 phòng mới</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Tuyển dụng & Nghỉ việc (6 tháng)</h3>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="hrChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card list-card">
+                            <div class="card-header">
+                                <h3>Nhân sự Mới Tiếp Nhận</h3>
+                                <button class="text-btn">Xem tất cả</button>
+                            </div>
+                            <ul class="recent-list" id="dashboard-recent-employees">
+                                <!-- Data injected via JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Employee List View -->
+                <section id="view-employees" class="view">
+                    <div class="page-header">
+                        <div>
+                            <h1>Danh sách Nhân sự</h1>
+                            <p>Quản lý toàn bộ hồ sơ nhân sự Tập đoàn</p>
+                        </div>
+                        <button class="primary-btn">
+                            <i class="ph ph-plus"></i>
+                            Thêm Nhân Viên
+                        </button>
+                    </div>
+
+                    <div class="card table-card">
+                        <div class="table-actions">
+                            <div class="filter-group">
+                                <select class="filter-select">
+                                    <option value="">Tất cả Phòng Ban</option>
+                                    <option value="KD">Phòng Kinh Doanh</option>
+                                    <option value="NS">Phòng Nhân Sự</option>
+                                    <option value="KT">Phòng Kế Toán</option>
+                                </select>
+                                <select class="filter-select">
+                                    <option value="">Trạng thái</option>
+                                    <option value="active">Đang làm việc</option>
+                                    <option value="leave">Đã nghỉ</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Mã NV</th>
+                                        <th>Họ & Tên</th>
+                                        <th>Phòng Ban</th>
+                                        <th>Chức Vụ</th>
+                                        <th>Ngày Gia Nhập</th>
+                                        <th>Trạng Thái</th>
+                                        <th>Thao Tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="employee-table-body">
+                                    <!-- Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Timekeeping View -->
+                <section id="view-timekeeping" class="view">
+                    <div class="page-header">
+                        <div>
+                            <h1>Quản lý Chấm Công</h1>
+                            <p>Bảng theo dõi ngày công tháng hiện tại</p>
+                        </div>
+                        <button class="primary-btn">
+                            <i class="ph ph-calendar-plus"></i>
+                            DS Phép Tháng
+                        </button>
+                    </div>
+                    <div class="card table-card">
+                        <div class="table-actions">
+                            <div class="filter-group">
+                                <select class="filter-select">
+                                    <option value="">Tháng 11/2023</option>
+                                    <option value="">Tháng 10/2023</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; gap: 16px; align-items: center; font-size: 13px; color: var(--text-muted);">
+                                <span><span style="color: #10B981;">●</span> Đi đủ</span>
+                                <span><span style="color: #F59E0B;">●</span> Đi muộn</span>
+                                <span><span style="color: #EF4444;">●</span> Nghỉ</span>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nhân Viên</th>
+                                        <th style="text-align:center;">01</th>
+                                        <th style="text-align:center;">02</th>
+                                        <th style="text-align:center;">03</th>
+                                        <th style="text-align:center;">04</th>
+                                        <th style="text-align:center;">05</th>
+                                        <th style="text-align:center;">06</th>
+                                        <th>Tổng Công</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><div class="employee-cell"><img src="https://ui-avatars.com/api/?name=Lê+Hoàng+Đạt&background=ED1C24&color=fff" style="width:28px; height:28px; border-radius:50%;"><span>Lê Hoàng Đạt</span></div></td>
+                                        <td style="text-align:center; color: #10B981;"><i class="ph-fill ph-check-circle"></i></td>
+                                        <td style="text-align:center; color: #10B981;"><i class="ph-fill ph-check-circle"></i></td>
+                                        <td style="text-align:center; color: #F59E0B;"><i class="ph-fill ph-warning-circle"></i></td>
+                                        <td style="text-align:center; color: #10B981;"><i class="ph-fill ph-check-circle"></i></td>
+                                        <td style="text-align:center; color: #10B981;"><i class="ph-fill ph-check-circle"></i></td>
+                                        <td style="text-align:center; color: var(--border-color);">-</td>
+                                        <td><span class="status-badge success">4.5 ngày</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="employee-cell"><img src="https://ui-avatars.com/api/?name=Phạm+Văn+Hùng&background=ED1C24&color=fff" style="width:28px; height:28px; border-radius:50%;"><span>Phạm Văn Hùng</span></div></td>
+                                        <td style="text-align:center; color: #10B981;"><i class="ph-fill ph-check-circle"></i></td>
+                                        <td style="text-align:center; color: #EF4444;"><i class="ph-fill ph-x-circle"></i></td>
+                                        <td style="text-align:center; color: #10B981;"><i class="ph-fill ph-check-circle"></i></td>
+                                        <td style="text-align:center; color: #10B981;"><i class="ph-fill ph-check-circle"></i></td>
+                                        <td style="text-align:center; color: #10B981;"><i class="ph-fill ph-check-circle"></i></td>
+                                        <td style="text-align:center; color: var(--border-color);">-</td>
+                                        <td><span class="status-badge success">4.0 ngày</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-payroll" class="view">
+                    <div class="page-header">
+                        <div>
+                            <h1>Bảng Lương & Hoa Hồng</h1>
+                            <p>Kỳ lương tháng 10/2023 - Đã xuất file lúc 08:00 AM</p>
+                        </div>
+                        <button class="primary-btn">
+                            <i class="ph ph-export"></i>
+                            Xuất File Kế Toán
+                        </button>
+                    </div>
+                    
+                    <div class="metric-cards" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="card metric">
+                            <div class="metric-info">
+                                <p>Tổng Quỹ Lương Khối Back-Office</p>
+                                <h3 style="color: var(--primary-color);">450,000,000 ₫</h3>
+                            </div>
+                        </div>
+                        <div class="card metric">
+                            <div class="metric-info">
+                                <p>Tổng Hoa Hồng Môi Giới (Đã Chi)</p>
+                                <h3 style="color: #10B981;">1,240,500,000 ₫</h3>
+                            </div>
+                        </div>
+                        <div class="card metric">
+                            <div class="metric-info" style="width: 100%;">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                    <p>Tiến độ Chi trả</p>
+                                    <p style="font-weight:bold;">85%</p>
+                                </div>
+                                <div style="width:100%; height:8px; background:var(--border-color); border-radius:4px;">
+                                    <div style="width:85%; height:100%; background:var(--primary-color); border-radius:4px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <div class="table-actions">
+                            <h3 style="font-size: 16px;">Chi tiết Bảng lương</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Họ Tên</th>
+                                        <th>Phòng Ban</th>
+                                        <th>Lương Cơ Bản</th>
+                                        <th>Hoa Hồng</th>
+                                        <th>Thưởng/Phạt</th>
+                                        <th>Thực Nhận</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Trần Thị Bích Ngọc</strong></td>
+                                        <td>Phòng Nhân sự</td>
+                                        <td>15,000,000 ₫</td>
+                                        <td>0 ₫</td>
+                                        <td style="color:#10B981;">+2,000,000 ₫</td>
+                                        <td><strong>17,000,000 ₫</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Lê Hoàng Đạt</strong></td>
+                                        <td>Phòng KD 1</td>
+                                        <td>8,000,000 ₫</td>
+                                        <td style="color:var(--primary-color); font-weight:bold;">45,000,000 ₫</td>
+                                        <td style="color:#EF4444;">-500,000 ₫</td>
+                                        <td style="color:var(--primary-color);"><strong>52,500,000 ₫</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phạm Văn Hùng</strong></td>
+                                        <td>Phòng KD 2</td>
+                                        <td>6,000,000 ₫</td>
+                                        <td style="color:var(--primary-color); font-weight:bold;">12,500,000 ₫</td>
+                                        <td>0 ₫</td>
+                                        <td style="color:var(--primary-color);"><strong>18,500,000 ₫</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="employee-modal">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h2>Hồ Sơ Nhân Sự</h2>
+                <button class="icon-btn close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body" id="employee-modal-body">
+                <!-- Info rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
